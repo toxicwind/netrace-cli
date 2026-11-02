@@ -3,7 +3,7 @@
 Full-matrix benchmark of every phone→PC transfer lane, sha256-verified, CSV out.
 
 ## Lanes
-- `pull` — adb pull (sync protocol) — **WINNER: 35 MB/s asymptote on wireless adb**
+- `pull` — adb pull (sync protocol) — wins small payloads
 - `wnc` — wifi `nc` → PC listener (use an nftables-allowed LAN port, e.g. 25107)
 - `rishnc` — Shizuku rish + nc over wifi
 - `execout` — adb exec-out cat (slow lane: ~5 MB/s, avoid)
@@ -13,7 +13,7 @@ Full-matrix benchmark of every phone→PC transfer lane, sha256-verified, CSV ou
 ## Verified findings (2026-11-02, Pixel 9 Pro XL, LAN 5ms RTT)
 | lane | 1MB | 5MB | 50MB | 200MB |
 |---|---|---|---|---|
-| pull | 9.7 | 35.4 | 50.9 | **50.8 MB/s** |
+| pull | 9.7 | 35.4 | 50.9 | 50.8 MB/s |
 | wnc | 6.7 | 25.3 | **61.6** | **71.0 MB/s** |
 | rishnc | 0.4 | 11.2 | 47.2 | 72.5 MB/s |
 | execout | — | 7.0 | — | — |
