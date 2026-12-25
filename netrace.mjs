@@ -58,7 +58,7 @@ async function listenerWait(expected, port = PORT) {
   return new Promise(resolve => {
     const chunks = [];
     const server = Bun.listen({
-      hostname: "0.0.0.0",
+      hostname: "127.0.0.1",
       port,
       socket: {
         data(s, d) { chunks.push(d); },

@@ -1,0 +1,25 @@
+{
+  "name": "netrace",
+  "version": "1.0.0",
+  "description": "Full-matrix benchmark of every phone→PC transfer lane, sha256-verified, CSV out.",
+  "module": "netrace.mjs",
+  "type": "module",
+  "bin": {
+    "netrace": "./netrace.mjs"
+  },
+  "scripts": {
+    "dev": "bun --hot run netrace.mjs",
+    "test": "bun test",
+    "typecheck": "tsgo --noEmit -p tsconfig.json",
+    "lint": "biome check .",
+    "fmt": "biome format --write .",
+    "build": "bun build netrace.mjs --outdir dist"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "bun-types": "latest",
+    "typescript": "^5.0.0",
+    "@biomejs/biome": "^1.8.0"
+  },
+  "private": true
+}
